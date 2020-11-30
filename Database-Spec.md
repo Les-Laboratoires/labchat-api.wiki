@@ -1,3 +1,5 @@
+# Database Specs
+
 ## Sizings
 
 - fat: **2048**
@@ -14,15 +16,16 @@ uuid_generate_v4()
 
 ## Tables
 
-### interface \[globals]
+### *interface* \[globals]
 
 - id *uuid* (auto generated)
 - created_at *Datetime*
 
-### message implements \[globals]
+### message *implements* \[globals]
 
 Message sent in channel (real markdown allowed)
 
+- parent *ref: message or null*
 - content *String* (fat)
 - author *ref: user*
 - channel *ref: mhannel*
@@ -50,7 +53,7 @@ A component to place on embed grid
 - x *Integer*
 - y *Integer*
 
-### channel implements \[globals]
+### channel *implements* \[globals]
 
 Channel in guild
 
@@ -58,8 +61,18 @@ Channel in guild
 - name *String* (medium)
 - guild *ref: guild*
 - position *Integer*
+- network *ref: network*
 
-### guild implements \[globals]
+### network *implements* \[globals]
+
+Link between channels of different guilds
+
+- name *String* (medium)
+- password *String* (medium)
+- icon *String* (medium)
+- description (fat)
+
+### guild *implements* \[globals]
 
 Guild like Discord Guilds
 
@@ -67,14 +80,15 @@ Guild like Discord Guilds
 - icon *String* (big)
 - owner *ref: user*
 
-### user implements \[globals]
+### user *implements* \[globals]
 
 User account
 
 - username *String* (medium)
 - password *String* (medium)
+... user settings
 
-### member implements \[globals]
+### member *implements* \[globals]
 
 Member of a guild
 
@@ -82,7 +96,7 @@ Member of a guild
 - user *ref: user*
 - nickname *String* (medium)
 
-### role implements \[globals]
+### role *implements* \[globals]
 
 Role of a member
 
@@ -91,3 +105,11 @@ Role of a member
 - user *ref: user*
 - guild *ref: guild*
 - color: *String* (little)
+
+### guild_positition
+
+Client position of a guild for an user
+
+- guild *ref: guild*
+- user *ref: user*
+- position *Integer*
