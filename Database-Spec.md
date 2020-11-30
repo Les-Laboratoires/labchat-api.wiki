@@ -18,20 +18,17 @@ uuid_generate_v4()
 
 ## Tables
 
-### *interface* \[globals]
-
-- id *uuid* (auto generated)
-- created_at *Datetime*
-
-### message *implements* \[globals]
+### message
 
 Message sent in channel (real markdown allowed)
 
+- id *uuid* (auto generated)
 - parent *ref: message or null*
 - content *String* (fat)
-- author *ref: user*
+- author *ref: user or bot*
 - channel *ref: mhannel*
 - guild *ref: guild*
+- created_at *Datetime*
 
 ### embed
 
@@ -55,58 +52,83 @@ A component to place on embed grid
 - x *Integer*
 - y *Integer*
 
-### channel *implements* \[globals]
+### channel
 
 Channel in guild
 
+- id *uuid* (auto generated)
 - parent *ref: channel or null*
 - name *String* (medium)
 - guild *ref: guild*
 - position *Integer*
 - network *ref: network*
+- created_at *Datetime*
 
-### network *implements* \[globals]
+### network
 
 Link between channels of different guilds
 
+- id *uuid* (auto generated)
 - name *String* (medium)
 - password *String* (medium)
 - icon *String* (medium)
 - description (fat)
+- owner *ref: user or bot*
+- created_at *Datetime*
 
-### guild *implements* \[globals]
+### guild
 
 Guild like Discord Guilds
 
+- id *uuid* (auto generated)
 - name *String* (medium)
 - icon *String* (big)
-- owner *ref: user*
+- owner *ref: user or bot*
+- hash *String* (medium) # code présent dans l'URL d'invitation
+- created_at *Datetime*
 
-### user *implements* \[globals]
+### user
 
 User account
 
+- id *uuid* (auto generated)
+- token *String* (big)
+- bot *FALSE*
 - username *String* (medium)
 - password *String* (medium)
-... user settings
+- created_at *Datetime*
 
-### member *implements* \[globals]
+### bot
+
+Bot account (created by an user)
+
+- id *uuid* (auto generated)
+- token *String* (big)
+- bot *TRUE*
+- owner *ref: user*
+- created_at *Datetime*
+
+### member
 
 Member of a guild
 
+- id *uuid* (auto generated)
 - guild *ref: guild*
-- user *ref: user*
+- user *ref: user or bot*
 - nickname *String* (medium)
+- created_at *Datetime*
 
-### role *implements* \[globals]
+### role
 
 Role of a member
 
+- id *uuid* (auto generated)
 - parent *ref: role or null*
 - name *String* (medium)
-- user *ref: user*
+- user *ref: user or bot*
 - guild *ref: guild*
 - color: *String* (little)
+- created_at *Datetime*
 
 ### guild_positition
 
