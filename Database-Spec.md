@@ -1,5 +1,7 @@
 # Database Specs
 
+Using PostgreSQL, some elements are recursives and identifiants are auto generated uuid v4.
+
 ## Sizings
 
 - fat: **2048**
